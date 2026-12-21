@@ -1,32 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>仓库导航面板</title>
-<meta name="description" content="htx996 的 GitHub 仓库导航面板：ESP32、HomeKit / Matter、NAS 与智能家居项目">
 <style>
-:root{--bg:#fff8f1;--card:#fff;--text:#2b2118;--muted:#8a7765;--line:#f0dfd0;--accent:#e86a4a;--accent2:#f4a259;--chip:#fff1e6;--shadow:0 10px 30px rgba(180,110,60,.12)}
-@media(prefers-color-scheme:dark){:root{--bg:#171310;--card:#241d18;--text:#f7eadf;--muted:#b9a48f;--line:#3a2e25;--accent:#ff8a66;--accent2:#f4a259;--chip:#33271e;--shadow:0 10px 30px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 420px at 15% -5%,rgba(244,162,89,.35),transparent 60%),radial-gradient(800px 400px at 95% 0,rgba(232,106,74,.22),transparent 55%),var(--bg);color:var(--text)}
-.wrap{max-width:1120px;margin:0 auto;padding:40px 20px 64px}
-header{text-align:center;padding:28px 0 8px}.mascot{font-size:52px;line-height:1}h1{margin:14px 0 8px;font-size:clamp(30px,5vw,46px);letter-spacing:.02em}.sub{color:var(--muted);margin:0 auto;max-width:640px;line-height:1.7}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 20px;box-shadow:var(--shadow);min-width:118px}.stat b{display:block;font-size:24px}.stat span{color:var(--muted);font-size:13px}
-.toolbar{position:sticky;top:12px;z-index:5;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:14px;margin:24px 0 18px;box-shadow:var(--shadow)}
-.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:16px;outline:none}.search:focus{border-color:var(--accent)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:14px}.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+*{box-sizing:border-box}
+:root{--bg:#fff8f1;--card:#ffffff;--text:#2b2118;--muted:#8a7765;--line:#f0dfd0;--accent:#e86a4a;--accent2:#f4a259;--chip:#fff1e6;--shadow:0 10px 30px rgba(180,110,60,.12);--radius:18px;--header-align:center}
+html[data-effective="dark"]{--bg:#171310;--card:#241d18;--text:#f7eadf;--muted:#b9a48f;--line:#3a2e25;--accent:#ff8a66;--accent2:#f4a259;--chip:#33271e;--shadow:0 10px 30px rgba(0,0,0,.35)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);transition:background .25s,color .25s}
+/* V1 warm */
+body[data-design="v1"]{background:radial-gradient(900px 420px at 15% -5%,rgba(244,162,89,.35),transparent 60%),radial-gradient(800px 400px at 95% 0,rgba(232,106,74,.22),transparent 55%),var(--bg)}
+/* V2 minimal */
+body[data-design="v2"]{--bg:#f6f8fa;--card:#ffffff;--text:#1f2328;--muted:#656d76;--line:#d1d9e0;--accent:#0969da;--accent2:#0969da;--chip:#eff1f3;--shadow:none;--radius:8px;--header-align:left}
+html[data-effective="dark"] body[data-design="v2"]{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#8b949e;--line:#30363d;--accent:#58a6ff;--chip:#21262d}
+/* V3 glass */
+body[data-design="v3"]{--bg:#eef2ff;--card:rgba(255,255,255,.62);--text:#1e2340;--muted:#5b6285;--line:rgba(120,130,220,.28);--accent:#6d5cff;--accent2:#00b4d8;--chip:rgba(255,255,255,.55);--shadow:0 18px 44px rgba(80,80,180,.18);--radius:22px;--header-align:left;background:linear-gradient(135deg,#dbeafe,#ede9fe 45%,#fce7f3)}
+html[data-effective="dark"] body[data-design="v3"]{--bg:#0b1026;--card:rgba(30,36,70,.58);--text:#eef0ff;--muted:#a5abcf;--line:rgba(140,150,255,.25);--accent:#9d8cff;--accent2:#38e1ff;--chip:rgba(255,255,255,.08);background:linear-gradient(135deg,#0b1026,#1b1140 50%,#082f3a)}
+/* V4 cute sticker */
+body[data-design="v4"]{--bg:#fff5f7;--card:#ffffff;--text:#4a2c3a;--muted:#a06a7d;--line:#ffd6e0;--accent:#ff6b9d;--accent2:#ffb3c9;--chip:#ffeef3;--shadow:0 6px 0 rgba(255,182,201,.55);--radius:26px;background:radial-gradient(circle at 12% 8%,#ffe3ec 0 90px,transparent 91px),radial-gradient(circle at 92% 4%,#e3f2ff 0 110px,transparent 111px),var(--bg)}
+html[data-effective="dark"] body[data-design="v4"]{--bg:#24141d;--card:#33202b;--text:#ffeef3;--muted:#d3a3b5;--line:#553344;--accent:#ff8fb5;--accent2:#ff6b9d;--chip:#402633;--shadow:0 6px 0 rgba(0,0,0,.35);background:radial-gradient(circle at 12% 8%,rgba(255,107,157,.18) 0 90px,transparent 91px),var(--bg)}
+
+.previewbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 14px}
+.previewbar .row{max-width:1120px;margin:0 auto;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.previewbar b{font-size:14px}.group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.group span{font-size:12px;color:var(--muted)}
+.seg{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:13px}
+.seg.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 20px 64px}
+header{text-align:var(--header-align);padding:22px 0 8px}.mascot{font-size:50px;line-height:1}
+body[data-design="v2"] .mascot{display:none}
+body[data-design="v4"] .mascot{font-size:58px}
+h1{margin:12px 0 8px;font-size:clamp(29px,5vw,45px)}
+body[data-design="v2"] h1{font-size:28px}
+body[data-design="v4"] h1{letter-spacing:.04em}
+.sub{color:var(--muted);margin:0 auto;max-width:640px;line-height:1.7}
+body[data-design="v2"] .sub,body[data-design="v3"] .sub{margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 4px}
+body[data-design="v1"] .stats,body[data-design="v4"] .stats{justify-content:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 20px;box-shadow:var(--shadow);min-width:112px;text-align:center}
+body[data-design="v3"] .stat{backdrop-filter:blur(14px)}
+.stat b{display:block;font-size:23px}.stat span{color:var(--muted);font-size:13px}
+.toolbar{position:sticky;top:57px;z-index:5;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:22px 0 18px;box-shadow:var(--shadow)}
+.search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:calc(var(--radius) - 6px);background:var(--bg);color:var(--text);font-size:16px;outline:none}
+.search:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--text);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:14px}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,border-color .15s ease}.card:hover{transform:translateY(-3px);border-color:var(--accent2)}
+body[data-design="v2"] .grid{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+body[data-design="v3"] .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--accent2)}
+body[data-design="v2"] .card{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:14px 18px}
+body[data-design="v2"] .card:last-child{border-bottom:0}
+body[data-design="v2"] .card:hover{transform:none;background:var(--chip)}
+body[data-design="v3"] .card{backdrop-filter:blur(16px)}
+body[data-design="v4"] .card{border-width:2px}
+body[data-design="v4"] .card:nth-child(odd){transform:rotate(-.4deg)}
+body[data-design="v4"] .card:nth-child(even){transform:rotate(.4deg)}
+body[data-design="v4"] .card:hover{transform:rotate(0) translateY(-3px)}
 .card h2{margin:0;font-size:18px;word-break:break-all}.card h2 a{color:var(--text);text-decoration:none}.card h2 a:hover{color:var(--accent)}
 .desc{color:var(--muted);line-height:1.65;font-size:14px;flex:1;margin:0}
+body[data-design="v2"] .desc{flex:none}
 .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
-.badge{padding:3px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}.badge.private{color:var(--accent);font-weight:600}
+.badge{padding:3px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.badge.private{color:var(--accent);font-weight:700}
 .open{align-self:flex-start;color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
+body[data-design="v2"] .open{display:none}
 .empty{text-align:center;color:var(--muted);padding:48px 0;display:none}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;line-height:1.8}footer a{color:var(--accent)}
+@media(max-width:640px){.toolbar{top:96px}.wrap{padding:24px 14px 48px}}
 </style>
 </head>
-<body>
+<body data-design="v3">
+<div class="previewbar"><div class="row">
+<b>仓库导航面板</b>
+<div class="group"><span>主题</span>
+<button class="seg theme active" data-v="auto">跟随系统</button>
+<button class="seg theme" data-v="light">浅色</button>
+<button class="seg theme" data-v="dark">深色</button>
+</div>
+</div></div>
+
 <div class="wrap">
 <header>
 <div class="mascot" aria-hidden="true">🧭</div>
@@ -43,10 +98,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;line-
 <footer>数据更新于 2026-12-21 · <a href="https://github.com/htx996">github.com/htx996</a></footer>
 </div>
 <script>
-const REPOS=[{"name": "libretv-dianboyuan", "full": "htx996/libretv-dianboyuan", "desc": "LibreTV 点播源一键复制助手", "url": "https://github.com/htx996/libretv-dianboyuan", "lang": "HTML", "private": false, "updated": "2026-11-13", "stars": 0, "cat": "应用与工具"}, {"name": "Remote-MFi-Server", "full": "htx996/Remote-MFi-Server", "desc": "Docker-deployable xcertplay Remote MFi API framework for FNOS/NAS", "url": "https://github.com/htx996/Remote-MFi-Server", "lang": "Go", "private": false, "updated": "2026-10-26", "stars": 0, "cat": "应用与工具"}, {"name": "cuktech10formatter", "full": "htx996/cuktech10formatter", "desc": "CUKTECH 10 charger Matter gateway for ESP32-C3/C6 with Apple Home power reporting", "url": "https://github.com/htx996/cuktech10formatter", "lang": "C++", "private": true, "updated": "2026-10-21", "stars": 0, "cat": "酷态科充电器"}, {"name": "PhoneMic", "full": "htx996/PhoneMic", "desc": "PhoneMic is a native iPhone + macOS app that lets an iPhone act as a Mac microphone over local Wi-Fi, with the Mac-side USB proxy integration point prepared for a bundled helper.", "url": "https://github.com/htx996/PhoneMic", "lang": "Swift", "private": false, "updated": "2026-10-15", "stars": 0, "cat": "应用与工具"}, {"name": "GraceDown", "full": "htx996/GraceDown", "desc": "macOS 菜单栏 UPS 在线监控与优雅关机工具", "url": "https://github.com/htx996/GraceDown", "lang": "Swift", "private": false, "updated": "2026-10-14", "stars": 0, "cat": "应用与工具"}, {"name": "esp8266-nas-monitor", "full": "htx996/esp8266-nas-monitor", "desc": "基于ESP8266 + ST7789 240x240 TFT的NAS状态监控小屏项目", "url": "https://github.com/htx996/esp8266-nas-monitor", "lang": "Python", "private": false, "updated": "2026-09-21", "stars": 3, "cat": "NAS 与网络"}, {"name": "Matter_PWMFan", "full": "htx996/Matter_PWMFan", "desc": "适用于5V两线PWM调速风扇", "url": "https://github.com/htx996/Matter_PWMFan", "lang": "—", "private": false, "updated": "2026-09-21", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "QWRT-Network-Guide", "full": "htx996/QWRT-Network-Guide", "desc": "QWRT 网络配置向导 LuCI 插件", "url": "https://github.com/htx996/QWRT-Network-Guide", "lang": "Lua", "private": true, "updated": "2026-09-14", "stars": 0, "cat": "NAS 与网络"}, {"name": "ha-fnos-fan-control", "full": "htx996/ha-fnos-fan-control", "desc": "Home Assistant integration for fnOS NAS fan monitoring and PWM control", "url": "https://github.com/htx996/ha-fnos-fan-control", "lang": "Python", "private": false, "updated": "2026-09-07", "stars": 1, "cat": "NAS 与网络"}, {"name": "ha-grid", "full": "htx996/ha-grid", "desc": "暂无简介", "url": "https://github.com/htx996/ha-grid", "lang": "TypeScript", "private": true, "updated": "2026-08-28", "stars": 0, "cat": "NAS 与网络"}, {"name": "AirPlay2-ESP32", "full": "htx996/AirPlay2-ESP32", "desc": "ESP32-S3 N16R8 AirPlay 2 receiver with Chinese portal, GPIO, dual OTA, EQ and robust Wi-Fi reconnect", "url": "https://github.com/htx996/AirPlay2-ESP32", "lang": "C", "private": true, "updated": "2026-08-25", "stars": 0, "cat": "AirPlay 音频"}, {"name": "cuktech10_esphome_esp32", "full": "htx996/cuktech10_esphome_esp32", "desc": "ESPHome firmware and web console for the CUKTECH 10 Ultra ESP32 gateway", "url": "https://github.com/htx996/cuktech10_esphome_esp32", "lang": "JavaScript", "private": true, "updated": "2026-08-09", "stars": 0, "cat": "酷态科充电器"}, {"name": "AirPlayForESP32", "full": "htx996/AirPlayForESP32", "desc": "ESP32-S3 AirPlay receiver with custom web UI and realtime playback fixes", "url": "https://github.com/htx996/AirPlayForESP32", "lang": "C", "private": true, "updated": "2026-08-04", "stars": 0, "cat": "AirPlay 音频"}, {"name": "CUKTECH10UltraForESP32", "full": "htx996/CUKTECH10UltraForESP32", "desc": "CUKTECH 10 Ultra ESP32-C6 16MB BLE gateway firmware", "url": "https://github.com/htx996/CUKTECH10UltraForESP32", "lang": "C", "private": true, "updated": "2026-08-04", "stars": 1, "cat": "酷态科充电器"}, {"name": "CUKTECHGetWay-ESP32", "full": "htx996/CUKTECHGetWay-ESP32", "desc": "CUKTECH ESP32 ESPHome gateway firmware and dashboard", "url": "https://github.com/htx996/CUKTECHGetWay-ESP32", "lang": "JavaScript", "private": true, "updated": "2026-07-29", "stars": 0, "cat": "酷态科充电器"}, {"name": "esp_nas_status", "full": "htx996/esp_nas_status", "desc": "UGREEN NAS message bridge and ESP8266 status server with GHCR build workflow", "url": "https://github.com/htx996/esp_nas_status", "lang": "C++", "private": false, "updated": "2026-06-10", "stars": 0, "cat": "NAS 与网络"}, {"name": "desktop-tutorial", "full": "htx996/desktop-tutorial", "desc": "GitHub Desktop tutorial repository", "url": "https://github.com/htx996/desktop-tutorial", "lang": "—", "private": true, "updated": "2026-05-24", "stars": 0, "cat": "其他"}, {"name": "ESP32C3Temp_Hum_OTA", "full": "htx996/ESP32C3Temp_Hum_OTA", "desc": "暂无简介", "url": "https://github.com/htx996/ESP32C3Temp_Hum_OTA", "lang": "—", "private": false, "updated": "2026-05-21", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "ESP8266_Homekit_IRAC", "full": "htx996/ESP8266_Homekit_IRAC", "desc": "暂无简介", "url": "https://github.com/htx996/ESP8266_Homekit_IRAC", "lang": "C++", "private": false, "updated": "2026-05-04", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "homekey-esp32c3", "full": "htx996/homekey-esp32c3", "desc": "暂无简介", "url": "https://github.com/htx996/homekey-esp32c3", "lang": "—", "private": false, "updated": "2026-04-29", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "homekey-esp32c3-pcb", "full": "htx996/homekey-esp32c3-pcb", "desc": "暂无简介", "url": "https://github.com/htx996/homekey-esp32c3-pcb", "lang": "—", "private": false, "updated": "2026-04-28", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "homekit-ws2812-esp8266", "full": "htx996/homekit-ws2812-esp8266", "desc": "暂无简介", "url": "https://github.com/htx996/homekit-ws2812-esp8266", "lang": "C++", "private": false, "updated": "2026-02-11", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "htx996.githud.io", "full": "htx996/htx996.githud.io", "desc": "暂无简介", "url": "https://github.com/htx996/htx996.githud.io", "lang": "—", "private": false, "updated": "2025-01-27", "stars": 0, "cat": "其他"}, {"name": "Hoekit", "full": "htx996/Hoekit", "desc": "暂无简介", "url": "https://github.com/htx996/Hoekit", "lang": "—", "private": false, "updated": "2023-06-15", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "test", "full": "htx996/test", "desc": "暂无简介", "url": "https://github.com/htx996/test", "lang": "—", "private": false, "updated": "2021-12-11", "stars": 1, "cat": "其他"}, {"name": "vpn", "full": "htx996/vpn", "desc": "科学", "url": "https://github.com/htx996/vpn", "lang": "—", "private": true, "updated": "2021-12-04", "stars": 0, "cat": "其他"}, {"name": "hanfu111", "full": "htx996/hanfu111", "desc": "Config files for my GitHub profile.", "url": "https://github.com/htx996/hanfu111", "lang": "—", "private": false, "updated": "2021-12-01", "stars": 0, "cat": "其他"}];
+const REPOS=[{"name": "repo-nav-panel", "full": "htx996/repo-nav-panel", "desc": "htx996 的 GitHub 仓库导航面板", "url": "https://github.com/htx996/repo-nav-panel", "lang": "HTML", "private": false, "updated": "2026-12-21", "stars": 0, "cat": "应用与工具"}, {"name": "libretv-dianboyuan", "full": "htx996/libretv-dianboyuan", "desc": "LibreTV 点播源一键复制助手", "url": "https://github.com/htx996/libretv-dianboyuan", "lang": "HTML", "private": false, "updated": "2026-11-13", "stars": 0, "cat": "应用与工具"}, {"name": "Remote-MFi-Server", "full": "htx996/Remote-MFi-Server", "desc": "Docker-deployable xcertplay Remote MFi API framework for FNOS/NAS", "url": "https://github.com/htx996/Remote-MFi-Server", "lang": "Go", "private": false, "updated": "2026-10-26", "stars": 0, "cat": "应用与工具"}, {"name": "cuktech10formatter", "full": "htx996/cuktech10formatter", "desc": "CUKTECH 10 charger Matter gateway for ESP32-C3/C6 with Apple Home power reporting", "url": "https://github.com/htx996/cuktech10formatter", "lang": "C++", "private": true, "updated": "2026-10-21", "stars": 0, "cat": "酷态科充电器"}, {"name": "PhoneMic", "full": "htx996/PhoneMic", "desc": "PhoneMic is a native iPhone + macOS app that lets an iPhone act as a Mac microphone over local Wi-Fi, with the Mac-side USB proxy integration point prepared for a bundled helper.", "url": "https://github.com/htx996/PhoneMic", "lang": "Swift", "private": false, "updated": "2026-10-15", "stars": 0, "cat": "应用与工具"}, {"name": "GraceDown", "full": "htx996/GraceDown", "desc": "macOS 菜单栏 UPS 在线监控与优雅关机工具", "url": "https://github.com/htx996/GraceDown", "lang": "Swift", "private": false, "updated": "2026-10-14", "stars": 0, "cat": "应用与工具"}, {"name": "esp8266-nas-monitor", "full": "htx996/esp8266-nas-monitor", "desc": "基于ESP8266 + ST7789 240x240 TFT的NAS状态监控小屏项目", "url": "https://github.com/htx996/esp8266-nas-monitor", "lang": "Python", "private": false, "updated": "2026-09-21", "stars": 3, "cat": "NAS 与网络"}, {"name": "Matter_PWMFan", "full": "htx996/Matter_PWMFan", "desc": "适用于5V两线PWM调速风扇", "url": "https://github.com/htx996/Matter_PWMFan", "lang": "—", "private": false, "updated": "2026-09-21", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "QWRT-Network-Guide", "full": "htx996/QWRT-Network-Guide", "desc": "QWRT 网络配置向导 LuCI 插件", "url": "https://github.com/htx996/QWRT-Network-Guide", "lang": "Lua", "private": true, "updated": "2026-09-14", "stars": 0, "cat": "NAS 与网络"}, {"name": "ha-fnos-fan-control", "full": "htx996/ha-fnos-fan-control", "desc": "Home Assistant integration for fnOS NAS fan monitoring and PWM control", "url": "https://github.com/htx996/ha-fnos-fan-control", "lang": "Python", "private": false, "updated": "2026-09-07", "stars": 1, "cat": "NAS 与网络"}, {"name": "ha-grid", "full": "htx996/ha-grid", "desc": "暂无简介", "url": "https://github.com/htx996/ha-grid", "lang": "TypeScript", "private": true, "updated": "2026-08-28", "stars": 0, "cat": "NAS 与网络"}, {"name": "AirPlay2-ESP32", "full": "htx996/AirPlay2-ESP32", "desc": "ESP32-S3 N16R8 AirPlay 2 receiver with Chinese portal, GPIO, dual OTA, EQ and robust Wi-Fi reconnect", "url": "https://github.com/htx996/AirPlay2-ESP32", "lang": "C", "private": true, "updated": "2026-08-25", "stars": 0, "cat": "AirPlay 音频"}, {"name": "cuktech10_esphome_esp32", "full": "htx996/cuktech10_esphome_esp32", "desc": "ESPHome firmware and web console for the CUKTECH 10 Ultra ESP32 gateway", "url": "https://github.com/htx996/cuktech10_esphome_esp32", "lang": "JavaScript", "private": true, "updated": "2026-08-09", "stars": 0, "cat": "酷态科充电器"}, {"name": "AirPlayForESP32", "full": "htx996/AirPlayForESP32", "desc": "ESP32-S3 AirPlay receiver with custom web UI and realtime playback fixes", "url": "https://github.com/htx996/AirPlayForESP32", "lang": "C", "private": true, "updated": "2026-08-04", "stars": 0, "cat": "AirPlay 音频"}, {"name": "CUKTECH10UltraForESP32", "full": "htx996/CUKTECH10UltraForESP32", "desc": "CUKTECH 10 Ultra ESP32-C6 16MB BLE gateway firmware", "url": "https://github.com/htx996/CUKTECH10UltraForESP32", "lang": "C", "private": true, "updated": "2026-08-04", "stars": 1, "cat": "酷态科充电器"}, {"name": "CUKTECHGetWay-ESP32", "full": "htx996/CUKTECHGetWay-ESP32", "desc": "CUKTECH ESP32 ESPHome gateway firmware and dashboard", "url": "https://github.com/htx996/CUKTECHGetWay-ESP32", "lang": "JavaScript", "private": true, "updated": "2026-07-29", "stars": 0, "cat": "酷态科充电器"}, {"name": "esp_nas_status", "full": "htx996/esp_nas_status", "desc": "UGREEN NAS message bridge and ESP8266 status server with GHCR build workflow", "url": "https://github.com/htx996/esp_nas_status", "lang": "C++", "private": false, "updated": "2026-06-10", "stars": 0, "cat": "NAS 与网络"}, {"name": "desktop-tutorial", "full": "htx996/desktop-tutorial", "desc": "GitHub Desktop tutorial repository", "url": "https://github.com/htx996/desktop-tutorial", "lang": "—", "private": true, "updated": "2026-05-24", "stars": 0, "cat": "其他"}, {"name": "ESP32C3Temp_Hum_OTA", "full": "htx996/ESP32C3Temp_Hum_OTA", "desc": "暂无简介", "url": "https://github.com/htx996/ESP32C3Temp_Hum_OTA", "lang": "—", "private": false, "updated": "2026-05-21", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "ESP8266_Homekit_IRAC", "full": "htx996/ESP8266_Homekit_IRAC", "desc": "暂无简介", "url": "https://github.com/htx996/ESP8266_Homekit_IRAC", "lang": "C++", "private": false, "updated": "2026-05-04", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "homekey-esp32c3", "full": "htx996/homekey-esp32c3", "desc": "暂无简介", "url": "https://github.com/htx996/homekey-esp32c3", "lang": "—", "private": false, "updated": "2026-04-29", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "homekey-esp32c3-pcb", "full": "htx996/homekey-esp32c3-pcb", "desc": "暂无简介", "url": "https://github.com/htx996/homekey-esp32c3-pcb", "lang": "—", "private": false, "updated": "2026-04-28", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "homekit-ws2812-esp8266", "full": "htx996/homekit-ws2812-esp8266", "desc": "暂无简介", "url": "https://github.com/htx996/homekit-ws2812-esp8266", "lang": "C++", "private": false, "updated": "2026-02-11", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "htx996.githud.io", "full": "htx996/htx996.githud.io", "desc": "暂无简介", "url": "https://github.com/htx996/htx996.githud.io", "lang": "—", "private": false, "updated": "2025-01-27", "stars": 0, "cat": "其他"}, {"name": "Hoekit", "full": "htx996/Hoekit", "desc": "暂无简介", "url": "https://github.com/htx996/Hoekit", "lang": "—", "private": false, "updated": "2023-06-15", "stars": 0, "cat": "智能家居 / ESP"}, {"name": "test", "full": "htx996/test", "desc": "暂无简介", "url": "https://github.com/htx996/test", "lang": "—", "private": false, "updated": "2021-12-11", "stars": 1, "cat": "其他"}, {"name": "vpn", "full": "htx996/vpn", "desc": "科学", "url": "https://github.com/htx996/vpn", "lang": "—", "private": true, "updated": "2021-12-04", "stars": 0, "cat": "其他"}, {"name": "hanfu111", "full": "htx996/hanfu111", "desc": "Config files for my GitHub profile.", "url": "https://github.com/htx996/hanfu111", "lang": "—", "private": false, "updated": "2021-12-01", "stars": 0, "cat": "其他"}];
 const grid=document.getElementById('grid'),chipsEl=document.getElementById('chips'),q=document.getElementById('q'),empty=document.getElementById('empty');
-const cats=['全部',...new Set(REPOS.map(r=>r.cat))];
-let active='全部';
+const cats=['全部',...new Set(REPOS.map(r=>r.cat))];let active='全部';
 const pub=REPOS.filter(r=>!r.private).length,priv=REPOS.length-pub,langs=new Set(REPOS.map(r=>r.lang).filter(l=>l!=='—')).size;
 document.getElementById('stats').innerHTML=[[REPOS.length,'个仓库'],[pub,'个公开'],[priv,'个私有'],[langs,'种语言']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
 function renderChips(){chipsEl.innerHTML=cats.map(c=>`<button class="chip${c===active?' active':''}" data-cat="${c}">${c}</button>`).join('');
@@ -57,6 +111,26 @@ const list=REPOS.filter(r=>(active==='全部'||r.cat===active)&&(!kw||(r.name+' 
 grid.innerHTML=list.map(r=>`<article class="card"><h2><a href="${r.url}">${esc(r.name)}</a></h2><p class="desc">${esc(r.desc)}</p><div class="meta"><span class="badge">${esc(r.cat)}</span><span class="badge${r.private?' private':''}">${r.private?'私有':'公开'}</span><span>${esc(r.lang)}</span><span>更新 ${r.updated}</span></div><a class="open" href="${r.url}">打开仓库 →</a></article>`).join('');
 empty.style.display=list.length?'none':'block';}
 q.addEventListener('input',render);renderChips();render();
+
+/* design + theme switching: auto follows system, manual choice is remembered */
+const mq=window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(mode){
+  document.documentElement.dataset.theme=mode;
+  document.documentElement.dataset.effective=(mode==='auto')?(mq.matches?'dark':'light'):mode;
+  document.querySelectorAll('.seg.theme').forEach(b=>b.classList.toggle('active',b.dataset.v===mode));
+  try{localStorage.setItem('repo-nav-theme',mode);}catch(e){}
+}
+function applyDesign(v){
+  document.body.dataset.design=v;
+  document.querySelectorAll('.seg.design').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  try{localStorage.setItem('repo-nav-design',v);}catch(e){}
+}
+document.querySelectorAll('.seg.theme').forEach(b=>b.onclick=()=>applyTheme(b.dataset.v));
+document.querySelectorAll('.seg.design').forEach(b=>b.onclick=()=>applyDesign(b.dataset.v));
+mq.addEventListener('change',()=>{if(document.documentElement.dataset.theme==='auto')applyTheme('auto');});
+let savedTheme='auto',savedDesign='v1';
+try{savedTheme=localStorage.getItem('repo-nav-theme')||'auto';savedDesign='v3';}catch(e){}
+applyTheme(savedTheme);applyDesign(savedDesign);
 </script>
 </body>
 </html>
