@@ -70,8 +70,9 @@ body[data-design="v2"] .open{display:none}
 .empty{text-align:center;color:var(--muted);padding:48px 0;display:none}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;line-height:1.8}footer a{color:var(--accent)}
 @media(max-width:640px){.toolbar{top:96px}.wrap{padding:24px 14px 48px}}
-.theme-btn{margin-left:auto;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:transform .15s ease,border-color .15s ease}
-.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-btn{margin-left:auto;width:40px;height:40px;border-radius:999px;border:none;background:transparent;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;outline:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,opacity .15s ease}
+.theme-btn:hover{opacity:.75;transform:translateY(-1px)}
+.theme-btn:focus,.theme-btn:focus-visible{outline:none;box-shadow:none}
 .theme-btn svg{width:20px;height:20px;display:none}
 html[data-theme="auto"] .theme-btn .icon-auto{display:block}
 html[data-theme="light"] .theme-btn .icon-light{display:block}
